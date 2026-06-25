@@ -5,4 +5,3 @@ def wave(people):
         returnList.append(temp)
     return returnList
 
-print(wave("hello"))
