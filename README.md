@@ -1,16 +1,27 @@
-# Safe String Capitalizer
+# Mexican Wave Generator
 
-A lightweight Python utility demonstrating how to properly capitalize the first letter of a string without accidentally modifying identical characters that appear later in the text. 
+A Python implementation of the classic "Mexican Wave" string manipulation challenge. The program simulates a stadium wave using a string of characters, where an uppercase letter represents a person standing up.
 
-## 📝 The Problem
+## 📋 Task Description
 
-When using a standard `.replace()` method in Python to capitalize the first letter, it targets *all* matching characters globally across the string. 
+The goal of this function is to turn a given string into a Mexican Wave. The function receives a string and must return an array of strings where each letter takes a turn being capitalized to simulate the movement of a wave.
 
-For example, attempting to capitalize `"aman"` using naive replacement yields `"AmAn"` instead of `"Aman"` because both instances of `"a"` are targeted. This project provides clean, edge-case-proof alternatives.
+### 🛑 Rules
+1. **Lowercase & Spaces:** The input string will always consist of lowercase letters and spaces.
+2. **Empty Inputs:** The input string may be empty, in which case the function must return an empty array `[]`.
+3. **Whitespace Handling:** If a character in the string is whitespace, the program passes over it as if it were an "empty seat" in the stadium (no capitalization occurs for that index).
 
-## 🚀 Solutions Implemented
+## 🚀 Examples
 
-This repository showcases three reliable methods to solve this problem, depending on your architectural needs:
+### Example 1: Standard Word
+* **Input:** `"wave"`
+* **Output:** `["Wave", "wAve", "waVe", "wavE"]`
 
-### 1. Limited Count Replacement
-Utilizes the `count` argument in Python's built-in `.replace()` method to restrict the execution to the first occurrence only.
+### Example 2: String with Spaces
+* **Input:** `"hello world"`
+* **Output:** 
+```python
+  [
+    "Hello world", "hEllo world", "heLlo world", "helLo world", "hellO world",
+    "hello World", "hello wOrld", "hello woRld", "hello worLd", "hello worlD"
+  ]
